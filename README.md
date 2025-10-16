@@ -50,3 +50,5 @@ As per *Halilaj, et al. 2013*, the TMC JCS is composed as follows:
 - $e1 = Z_{TRP}$, oriented ulnar to radial
 - $e3 = X_{MC1}$, oriented dorsal to volar
 - $e2 = {e1} \times {e3}$, oriented distal to proximal
+
+I'm testing this
