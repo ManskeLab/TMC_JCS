@@ -29,7 +29,7 @@ def plot_bone(bone_image, plotter):
 def plot_joint_surface(joint_mesh, plotter):
   plotter.add_mesh(joint_mesh, colour='yellow', opacity=0.4, label="Joint Surface")
 
-def plot_jcs(saddle, x_axis, y_axis, z_axis, plotter):
+def plot_jcs_vector(saddle, x_axis, y_axis, z_axis, plotter):
   plotter.add_mesh(
       pv.Sphere(radius=0.5, center=saddle), color="red", label="Saddle Point"
   )
@@ -49,12 +49,12 @@ def plot_jcs(saddle, x_axis, y_axis, z_axis, plotter):
       label="Z",
   )
 
-def plot_jcs_wrap(jcs, plotter):
+def plot_jcs(jcs, plotter):
   saddle = jcs[0]
   x_axis = jcs[1]
   y_axis = jcs[2]
   z_axis = jcs[3]
-  plot_jcs(saddle, x_axis, y_axis, z_axis, plotter)
+  plot_jcs_vector(saddle, x_axis, y_axis, z_axis, plotter)
 
 if __name__ == "__main__":
   parser = argparse.ArgumentParser(
@@ -78,7 +78,7 @@ if __name__ == "__main__":
   if args.jcs is not None:
     with open(args.jcs, 'r') as f:
       bone_scs = pd.read_csv(f, usecols = [1, 2, 3]).values
-      plot_jcs_wrap(bone_scs, plotter)
+      plot_jcs(bone_scs, plotter)
 
   plotter.add_legend()
   plotter.show()
